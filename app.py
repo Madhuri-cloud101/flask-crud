@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template
 import json
 app = Flask(__name__)
 
@@ -19,7 +19,8 @@ def addTodo(data):
 
 @app.route("/")
 def home():
-    return "welcome to Flask ToDo App"
+    return render_template("index.html")
+    #return "welcome to Flask ToDo App"
 
 @app.route("/create", methods=["POST"])
 def createTodo():
